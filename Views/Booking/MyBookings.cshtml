@@ -1,0 +1,27 @@
+﻿@model IEnumerable<dynamic> 
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Organizer</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.Event.Title</td>
+                <td>@b.Event.Date.ToShortDateString()</td>
+                <td>@b.Event.OrganizerName</td>
+                <td>
+                    <a asp-action="Details" asp-controller="Event" asp-route-id="@b.Event.EventId" class="btn btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

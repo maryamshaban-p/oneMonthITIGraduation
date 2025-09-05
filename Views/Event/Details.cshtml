@@ -1,0 +1,8 @@
+﻿@model Event
+<h2>@Model.Title</h2>
+<p><strong>Date:</strong> @Model.Date.ToShortDateString()</p>
+<p><strong>Description:</strong> @Model.Description</p>
+<p><strong>Organizer:</strong> @Model.OrganizerName</p>
+
+<a asp-action="Book" asp-controller="Booking" asp-route-id="@Model.EventId" class="btn btn-success">Book Event</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
